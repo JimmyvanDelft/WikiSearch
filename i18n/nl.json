@@ -14,5 +14,10 @@
 	"wikisearch-saved-queries-disable": "Melding uitschakelen",
 	"wikisearch-saved-queries-delete": "Zoekopdracht verwijderen",
 	"wikisearch-alert-notification": "Een zoekwaarschuwing heeft een nieuw of gewijzigd resultaat.",
-	"echo-category-title-wikisearch-new-results": "Zoekwaarschuwingen"
+	"echo-category-title-wikisearch-new-results": "Zoekwaarschuwingen",
+	"wikisearch-saved-queries-filters-only": "Alleen filters",
+	"wikisearch-saved-queries-column-query": "Zoekopdracht",
+	"wikisearch-saved-queries-column-filters": "Filters",
+	"wikisearch-saved-queries-column-date": "Laatst gezocht",
+	"wikisearch-saved-queries-column-actions": "Acties"
 }

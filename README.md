@@ -202,8 +202,8 @@ depend completely on the frontend.
 ### Personal search history and alerts
 
 On MediaWiki 1.43, set `$wgWikiSearchEnableSavedSearches = true;` and run
-`php maintenance/run.php update`. The control appears on WikiSearchFront
-search pages for signed-in users. The frontend records distinct search states
+`php maintenance/run.php update`. Use the companion WikiSearchFront change to show the controls below the search
+bar for signed-in users. The frontend records distinct search states
 with a term or selected filters. Users can delete history and keep searches
 using **Save search**. At most 100 unpinned, unsubscribed searches are retained
 per user. Search data is stored in the wiki database.

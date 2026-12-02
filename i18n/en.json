@@ -59,5 +59,10 @@
 	"wikisearch-saved-queries-disable": "Disable alert",
 	"wikisearch-saved-queries-delete": "Delete search",
 	"wikisearch-alert-notification": "A search alert has a new or updated result.",
-	"echo-category-title-wikisearch-new-results": "Search alerts"
+	"echo-category-title-wikisearch-new-results": "Search alerts",
+	"wikisearch-saved-queries-filters-only": "Filters only",
+	"wikisearch-saved-queries-column-query": "Search",
+	"wikisearch-saved-queries-column-filters": "Filters",
+	"wikisearch-saved-queries-column-date": "Last searched",
+	"wikisearch-saved-queries-column-actions": "Actions"
 }

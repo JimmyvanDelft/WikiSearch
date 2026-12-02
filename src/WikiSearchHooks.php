@@ -313,10 +313,10 @@ abstract class WikiSearchHooks {
 	 * @param Parser $parser
 	 * @param string ...$parameters
 	 *
-	 * @return string|array
+	 * @return string
 	 * @throws \Exception
 	 */
-	public static function searchEngineFrontendCallback( Parser $parser, string ...$parameters ) {
+	public static function searchEngineFrontendCallback( Parser $parser, string ...$parameters ): string {
 		$config = SearchEngineConfig::newFromDatabase( $parser->getTitle() );
 
 		if ( $config === null ) {
@@ -329,21 +329,6 @@ abstract class WikiSearchHooks {
 
         $hookContainer = MediaWikiServices::getInstance()->getHookContainer();
         $hookContainer->run( "WikiSearchOnLoadFrontend", [ &$result, $config, $parser, $parameters ] );
-
-		// WikiSearchFront publishes its current query through its existing pre-API client hook.
-		if ( SavedSearches::enabled() && isset( $parser->getOutput()->getJsConfigVars()['WikiSearchFront'] ) &&
-			\RequestContext::getMain()->getUser()->isRegistered()
-		) {
-			$parser->getOutput()->updateCacheExpiry( 0 );
-			$parser->getOutput()->addModules( [ 'ext.WikiSearch.savedSearches' ] );
-			$language = \RequestContext::getMain()->getLanguage();
-			$controls = \Html::element( 'button', [ 'type' => 'button', 'disabled' => true ],
-				wfMessage( 'wikisearch-saved-queries-save' )->inLanguage( $language )->text() );
-			$controls .= ' ' . \Html::element( 'a', [
-				'href' => \SpecialPage::getTitleFor( 'WikiSearchSavedSearches' )->getLocalURL()
-			], wfMessage( 'wikisearchsavedsearches' )->inLanguage( $language )->text() );
-			return [ \Html::rawElement( 'div', [ 'class' => 'wikisearch-saved-searches mb-3' ], $controls ) . $result, 'isHTML' => true ];
-		}
 
 		return $result;
 	}

@@ -17,5 +17,10 @@
 	"wikisearch-saved-queries-disable": "WikiSearch saved searches message: Disable alert",
 	"wikisearch-saved-queries-delete": "WikiSearch saved searches message: Delete search",
 	"wikisearch-alert-notification": "WikiSearch saved searches message: A search alert has a new or updated result.",
-	"echo-category-title-wikisearch-new-results": "WikiSearch saved searches message: Search alerts"
+	"echo-category-title-wikisearch-new-results": "WikiSearch saved searches message: Search alerts",
+	"wikisearch-saved-queries-filters-only": "Label for a search that has filters but no search term.",
+	"wikisearch-saved-queries-column-query": "Search history table column.",
+	"wikisearch-saved-queries-column-filters": "Search filters table column.",
+	"wikisearch-saved-queries-column-date": "Last searched date table column.",
+	"wikisearch-saved-queries-column-actions": "Search history row actions table column."
 }

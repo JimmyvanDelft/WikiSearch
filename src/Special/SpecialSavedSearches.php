@@ -63,7 +63,7 @@ final class SpecialSavedSearches extends SpecialPage {
 			return;
 		}
 		$services = MediaWikiServices::getInstance();
-		$list = '';
+		$body = '';
 		foreach ( $rows as $row ) {
 			$searchPage = $services->getTitleFactory()->newFromID( (int)$row->ssq_page );
 			$query = json_decode( $row->ssq_query, true );
@@ -73,31 +73,51 @@ final class SpecialSavedSearches extends SpecialPage {
 					(array)( $filter['range'] ?? $filter['value'] ?? [] ), 'is_scalar'
 				) );
 			}
-			$label = implode( ' · ', array_filter( [ $query['displayterm'], implode( '; ', $parts ) ] ) );
+			$label = $query['displayterm'] !== '' ? $query['displayterm']
+				: $this->msg( 'wikisearch-saved-queries-filters-only' )->text();
+			$link = $this->msg( 'wikisearch-saved-queries-page-unavailable' )->escaped();
 			if ( $searchPage && $this->getAuthority()->authorizeRead( 'read', $searchPage ) ) {
-				$link = Html::element( 'a', [ 'href' => $searchPage->getLocalURL( SavedSearches::linkParameters( $query ) ) ],
-					$searchPage->getPrefixedText() . ' — ' . $label );
-			} else {
-				$link = $this->msg( 'wikisearch-saved-queries-page-unavailable' )->escaped();
+				$link = Html::element( 'a', [
+					'href' => $searchPage->getLocalURL( SavedSearches::linkParameters( $query ) ),
+					'class' => 'font-weight-bold',
+				], $label ) . Html::element( 'small', [ 'class' => 'd-block text-muted' ],
+					$searchPage->getPrefixedText() );
 			}
 			$actions = Html::hidden( 'id', (string)$row->ssq_id ) . Html::hidden( 'token', $user->getEditToken() );
 			if ( SavedSearches::alertsEnabled() ) {
 				$actions .= $this->operation( $row->ssq_checkpoint === null ? 'enable' : 'disable' ) . ' ';
 			}
 			$actions .= $this->operation( 'delete' );
-			$list .= Html::rawElement( 'li', [
-				'class' => 'mb-3', 'id' => 'saved-search-' . (int)$row->ssq_id,
-			], $link . ' · ' . Html::element( 'span', [], $this->getLanguage()->userTimeAndDate(
-				$row->ssq_updated, $user
-			) ) . Html::rawElement( 'form', [
-				'method' => 'post', 'action' => $this->getPageTitle()->getLocalURL(),
-			], $actions ) );
+			$body .= Html::rawElement( 'tr', [ 'id' => 'saved-search-' . (int)$row->ssq_id ],
+				Html::rawElement( 'td', [], $link )
+				. Html::element( 'td', [], $parts ? implode( '; ', $parts ) : '—' )
+				. Html::element( 'td', [ 'class' => 'text-nowrap' ],
+					$this->getLanguage()->userTimeAndDate( $row->ssq_updated, $user ) )
+				. Html::rawElement( 'td', [], Html::rawElement( 'form', [
+					'class' => 'd-flex flex-wrap',
+					'method' => 'post',
+					'action' => $this->getPageTitle()->getLocalURL(),
+				], $actions ) )
+			);
 		}
-		$this->getOutput()->addHTML( Html::rawElement( 'ul', [], $list ) );
+		$columns = '';
+		foreach ( [ 'query', 'filters', 'date', 'actions' ] as $column ) {
+			$columns .= Html::element( 'th', [ 'scope' => 'col' ],
+				$this->msg( 'wikisearch-saved-queries-column-' . $column )->text() );
+		}
+		$this->getOutput()->addHTML( Html::rawElement( 'div', [ 'class' => 'table-responsive' ],
+			Html::rawElement( 'table', [ 'class' => 'table table-sm table-hover' ],
+				Html::rawElement( 'thead', [ 'class' => 'thead-light' ], Html::rawElement( 'tr', [], $columns ) )
+				. Html::rawElement( 'tbody', [], $body )
+			)
+		) );
 	}
 
 	private function operation( string $operation ): string {
-		return Html::element( 'button', [ 'type' => 'submit', 'name' => 'operation', 'value' => $operation ],
+		return Html::element( 'button', [
+			'type' => 'submit', 'name' => 'operation', 'value' => $operation,
+			'class' => 'btn btn-sm mr-2 mb-1 ' . ( $operation === 'delete' ? 'btn-outline-danger' : 'btn-outline-secondary' ),
+		],
 			$this->msg( 'wikisearch-saved-queries-' . $operation )->text() );
 	}
 }

@@ -96,15 +96,6 @@
 			"value": null
 		}
 	},
-	"ResourceModules": {
-		"ext.WikiSearch.savedSearches": {
-			"scripts": [ "resources/savedSearches.js" ],
-			"dependencies": [ "mediawiki.api" ],
-			"messages": [ "wikisearch-saved-queries-confirm", "wikisearch-saved-queries-error" ],
-			"localBasePath": "",
-			"remoteExtPath": "WikiSearch"
-		}
-	},
 	"DefaultUserOptions": {
 		"echo-subscriptions-web-wikisearch-new-results": true
 	},
