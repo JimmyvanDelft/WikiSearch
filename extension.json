@@ -28,6 +28,9 @@
 	"ExtensionMessagesFiles": {
 		"WikiSearchMagic": "i18n/WikiSearch.i18n.php"
 	},
+	"APIModules": {
+		"wikisearchsavequery": "WikiSearch\\API\\ApiSaveQuery"
+	},
 	"APIMetaModules": {
 	  	"WikiSearch": "WikiSearch\\API\\ApiQueryWikiSearch",
 		"WikiSearchHighlight": "WikiSearch\\API\\ApiQueryWikiSearchHighlight",
@@ -38,6 +41,7 @@
 		"wikisearch-edit-data-standard"
 	],
 	"Hooks": {
+		"BeforeCreateEchoEvent": "WikiSearch\\SearchAlert::register",
 		"ParserFirstCallInit": "WikiSearch\\WikiSearchHooks::onParserFirstCallInit",
 		"ArticleDeleteComplete": "WikiSearch\\WikiSearchHooks::onArticleDeleteComplete",
 		"PageContentSaveComplete": "WikiSearch\\WikiSearchHooks::onPageContentSaveComplete",
@@ -51,6 +55,9 @@
 		"src/WikiSearch.ServiceWiring.php"
 	],
 	"config": {
+		"WikiSearchEnableSavedSearches": { "value": false },
+		"WikiSearchAlertIndexDelay": { "value": 300 },
+		"WikiSearchAlertCanRead": { "value": null },
 		"WikiSearchElasticStoreIndex": {
 			"value": false
 		},
@@ -89,7 +96,20 @@
 			"value": null
 		}
 	},
+	"ResourceModules": {
+		"ext.WikiSearch.savedSearches": {
+			"scripts": [ "resources/savedSearches.js" ],
+			"dependencies": [ "mediawiki.api" ],
+			"messages": [ "wikisearch-saved-queries-confirm", "wikisearch-saved-queries-error" ],
+			"localBasePath": "",
+			"remoteExtPath": "WikiSearch"
+		}
+	},
+	"DefaultUserOptions": {
+		"echo-subscriptions-web-wikisearch-new-results": true
+	},
 	"SpecialPages": {
+		"WikiSearchSavedSearches": "WikiSearch\\Special\\SpecialSavedSearches",
 		"WikiSearchDataStandard": "WikiSearch\\Special\\SpecialWikiSearchDataStandard"
 	},
 	"load_composer_autoloader": true,

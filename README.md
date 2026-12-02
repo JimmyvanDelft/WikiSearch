@@ -198,3 +198,54 @@ depend completely on the frontend.
   * [`handcraftedinthealps/elasticsearch-dsl`](https://packagist.org/packages/handcraftedinthealps/elasticsearch-dsl), with a version constraint matching your ElasticSearch version
 * Run `composer update --no-dev` in the root of your MediaWiki installation.
 * Navigate to `Special:Version` on your wiki to verify that the extension is successfully installed.
+
+### Personal search history and alerts
+
+On MediaWiki 1.43, set `$wgWikiSearchEnableSavedSearches = true;` and run
+`php maintenance/run.php update`. The control appears on WikiSearchFront
+search pages for signed-in users. The frontend records distinct search states
+with a term or selected filters. Users can delete history and keep searches
+using **Save search**. At most 100 unpinned, unsubscribed searches are retained
+per user. Search data is stored in the wiki database.
+
+`Special:WikiSearchSavedSearches` is scoped to the current account and can
+enable or disable alerts when Echo is installed. Echo sends one in-wiki
+notification per search per successful run with a readable new or updated
+match. Existing matches are skipped when the alert is enabled. Saving the
+same page, term and filter payload updates the existing row.
+
+To save a search through the Action API, POST `action=wikisearchsavequery` with
+a CSRF token, the search page's `pageid`, a `term`, and `filter` containing the
+same JSON array used by `meta=WikiSearch`. For example:
+
+```text
+pageid=42
+term=ventilatie
+filter=[{"key":"Onderwerp","value":["Infectiepreventie"]}]
+```
+
+Saving pins the query by default. Pass `saved=0` for a history entry.
+`displayterm` and `urlfilters` can preserve the original WikiSearchFront
+URL values, for example when the URL contains a date range. The saved API
+filter payload is used for background matching.
+
+Run the following command from the MediaWiki installation with cron or a
+Kubernetes CronJob (`concurrencyPolicy: Forbid`):
+
+```sh
+php maintenance/run.php ./extensions/WikiSearch/maintenance/sendSearchAlerts.php
+```
+
+The script uses the current search page configuration and checks the indexed
+MediaWiki revision ID against a checkpoint per alert. The default indexing
+grace period is 300 seconds, configurable via `$wgWikiSearchAlertIndexDelay`.
+Set it above the observed indexing delay. A revision indexed after the
+checkpoint has advanced can be missed. Failures are reported without advancing
+the affected checkpoint. An overlapping maintenance invocation skips the run.
+
+For extensions whose access policies differ between web and CLI requests,
+set `$wgWikiSearchAlertCanRead` to a callable accepting `User` and `Title`
+and returning whether the page may be used for notifications. WikiGuard
+installations without this callable skip background matches conservatively.
+The Echo message contains no matched titles or snippets and links to the
+user's search history.

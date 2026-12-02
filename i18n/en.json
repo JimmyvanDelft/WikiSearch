@@ -46,5 +46,18 @@
   "apihelp-query+WikiSearchCombobox-param-property": "The property to create the combobox aggregation for",
   "apihelp-query+WikiSearchCombobox-param-limit": "The maximum number of aggregations to return",
   "apihelp-query+WikiSearchCombobox-param-term": "The term to filter on",
-  "wikisearchdatastandard": "WikiSearchDataStandard"
+  "wikisearchdatastandard": "WikiSearchDataStandard",
+	"wikisearchsavedsearches": "Search history",
+	"wikisearch-saved-queries-unavailable": "Search history is unavailable.",
+	"wikisearch-saved-queries-empty": "You have no recorded searches.",
+	"wikisearch-saved-queries-invalid": "The search or filters could not be saved.",
+	"wikisearch-saved-queries-page-unavailable": "Search page unavailable",
+	"wikisearch-saved-queries-save": "Save search",
+	"wikisearch-saved-queries-confirm": "Search saved.",
+	"wikisearch-saved-queries-error": "Saving the search failed. Try again.",
+	"wikisearch-saved-queries-enable": "Enable alert",
+	"wikisearch-saved-queries-disable": "Disable alert",
+	"wikisearch-saved-queries-delete": "Delete search",
+	"wikisearch-alert-notification": "A search alert has a new or updated result.",
+	"echo-category-title-wikisearch-new-results": "Search alerts"
 }

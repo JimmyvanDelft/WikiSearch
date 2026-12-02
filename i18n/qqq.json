@@ -4,5 +4,18 @@
       "Marijn van Wezel"
     ]
   },
-  "wikisearch-desc": "{{desc|name=WikiSearch|url=https://www.mediawiki.org/wiki/Extension:WikiSearch}}"
+  "wikisearch-desc": "{{desc|name=WikiSearch|url=https://www.mediawiki.org/wiki/Extension:WikiSearch}}",
+	"wikisearchsavedsearches": "WikiSearch saved searches message: Search history",
+	"wikisearch-saved-queries-unavailable": "WikiSearch saved searches message: Search history is unavailable.",
+	"wikisearch-saved-queries-empty": "WikiSearch saved searches message: You have no recorded searches.",
+	"wikisearch-saved-queries-invalid": "WikiSearch saved searches message: The search or filters could not be saved.",
+	"wikisearch-saved-queries-page-unavailable": "WikiSearch saved searches message: Search page unavailable",
+	"wikisearch-saved-queries-save": "WikiSearch saved searches message: Save search",
+	"wikisearch-saved-queries-confirm": "WikiSearch saved searches message: Search saved.",
+	"wikisearch-saved-queries-error": "WikiSearch saved searches message: Saving the search failed. Try again.",
+	"wikisearch-saved-queries-enable": "WikiSearch saved searches message: Enable alert",
+	"wikisearch-saved-queries-disable": "WikiSearch saved searches message: Disable alert",
+	"wikisearch-saved-queries-delete": "WikiSearch saved searches message: Delete search",
+	"wikisearch-alert-notification": "WikiSearch saved searches message: A search alert has a new or updated result.",
+	"echo-category-title-wikisearch-new-results": "WikiSearch saved searches message: Search alerts"
 }

@@ -1,0 +1,18 @@
+{
+	"@metadata": {
+		"authors": []
+	},
+	"wikisearchsavedsearches": "Zoekgeschiedenis",
+	"wikisearch-saved-queries-unavailable": "Zoekgeschiedenis is niet beschikbaar.",
+	"wikisearch-saved-queries-empty": "Je hebt nog geen zoekopdrachten.",
+	"wikisearch-saved-queries-invalid": "De zoekopdracht of filters konden niet worden opgeslagen.",
+	"wikisearch-saved-queries-page-unavailable": "Zoekpagina niet beschikbaar",
+	"wikisearch-saved-queries-save": "Zoekopdracht bewaren",
+	"wikisearch-saved-queries-confirm": "Zoekopdracht bewaard.",
+	"wikisearch-saved-queries-error": "Opslaan is mislukt. Probeer het opnieuw.",
+	"wikisearch-saved-queries-enable": "Melding instellen",
+	"wikisearch-saved-queries-disable": "Melding uitschakelen",
+	"wikisearch-saved-queries-delete": "Zoekopdracht verwijderen",
+	"wikisearch-alert-notification": "Een zoekwaarschuwing heeft een nieuw of gewijzigd resultaat.",
+	"echo-category-title-wikisearch-new-results": "Zoekwaarschuwingen"
+}

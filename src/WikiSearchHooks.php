@@ -134,7 +134,8 @@ abstract class WikiSearchHooks {
 		$tables = [
 			"search_facets"         => sprintf( "%s/%s/table_search_facets.sql", $directory, $type ),
 			"search_properties"     => sprintf( "%s/%s/table_search_properties.sql", $directory, $type ),
-			"search_parameters"     => sprintf( "%s/%s/table_search_parameters.sql", $directory, $type )
+			"search_parameters"     => sprintf( "%s/%s/table_search_parameters.sql", $directory, $type ),
+			"search_saved_query"    => sprintf( "%s/%s/table_search_saved_query.sql", $directory, $type )
 		];
 
 		foreach ( $tables as $table ) {
@@ -312,10 +313,10 @@ abstract class WikiSearchHooks {
 	 * @param Parser $parser
 	 * @param string ...$parameters
 	 *
-	 * @return string
+	 * @return string|array
 	 * @throws \Exception
 	 */
-	public static function searchEngineFrontendCallback( Parser $parser, string ...$parameters ): string {
+	public static function searchEngineFrontendCallback( Parser $parser, string ...$parameters ) {
 		$config = SearchEngineConfig::newFromDatabase( $parser->getTitle() );
 
 		if ( $config === null ) {
@@ -328,6 +329,21 @@ abstract class WikiSearchHooks {
 
         $hookContainer = MediaWikiServices::getInstance()->getHookContainer();
         $hookContainer->run( "WikiSearchOnLoadFrontend", [ &$result, $config, $parser, $parameters ] );
+
+		// WikiSearchFront publishes its current query through its existing pre-API client hook.
+		if ( SavedSearches::enabled() && isset( $parser->getOutput()->getJsConfigVars()['WikiSearchFront'] ) &&
+			\RequestContext::getMain()->getUser()->isRegistered()
+		) {
+			$parser->getOutput()->updateCacheExpiry( 0 );
+			$parser->getOutput()->addModules( [ 'ext.WikiSearch.savedSearches' ] );
+			$language = \RequestContext::getMain()->getLanguage();
+			$controls = \Html::element( 'button', [ 'type' => 'button', 'disabled' => true ],
+				wfMessage( 'wikisearch-saved-queries-save' )->inLanguage( $language )->text() );
+			$controls .= ' ' . \Html::element( 'a', [
+				'href' => \SpecialPage::getTitleFor( 'WikiSearchSavedSearches' )->getLocalURL()
+			], wfMessage( 'wikisearchsavedsearches' )->inLanguage( $language )->text() );
+			return [ \Html::rawElement( 'div', [ 'class' => 'wikisearch-saved-searches mb-3' ], $controls ) . $result, 'isHTML' => true ];
+		}
 
 		return $result;
 	}
